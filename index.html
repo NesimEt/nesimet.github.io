@@ -194,7 +194,7 @@ html{scrollbar-width:none;overscroll-behavior-y:none}*::-webkit-scrollbar{displa
 #spl .tl:after{content:"";position:absolute;top:-10%;bottom:-10%;width:40%;left:0;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-160%) skewX(-18deg);animation:splsh .7s .85s ease-in-out forwards}
 #spl .lg svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#spl .lg .li{position:absolute;inset:0;width:100%;height:100%;border-radius:27.5%;display:block;box-shadow:0 16px 36px #0F27474D}
 .brand .bl{position:relative;width:40px;height:40px;flex:none;display:block}.brand .bl img{display:block;border-radius:11px}
-@media (prefers-reduced-motion:reduce){#spl .lg .li{animation:nfl 3.2s 1.2s ease-in-out infinite}
+#spl .lg .li{animation:nfl 3.2s 1.2s ease-in-out infinite}
 @keyframes nfl{0%,100%{transform:translateY(0) rotateY(0) scale(1)}25%{transform:translateY(-3%) rotateY(10deg) scale(1.03)}50%{transform:translateY(0) rotateY(0) scale(1)}75%{transform:translateY(-3%) rotateY(-10deg) scale(1.03)}}
 @keyframes nsw{0%{background-position:130% 0}60%,100%{background-position:-30% 0}}
 #spl .dr{stroke-dasharray:60;stroke-dashoffset:60;animation:splln .5s .95s ease-out forwards}
@@ -221,7 +221,8 @@ html{scrollbar-width:none;overscroll-behavior-y:none}*::-webkit-scrollbar{displa
 @keyframes spll{0%{opacity:0;transform:translateY(-110px) scaleY(1.3)}40%{opacity:1;transform:translateY(0) scaleY(.8)}58%{opacity:1;transform:translateY(-16px) scaleY(1.05)}76%{opacity:1;transform:translateY(0) scaleY(.94)}88%{opacity:1;transform:translateY(-4px)}100%{opacity:1;transform:none}}
 @keyframes splul{to{transform:scaleX(1)}}
 @keyframes splu{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){#spl *{animation:none!important}@keyframes splr{to{left:100%}}
+@media (prefers-reduced-motion:reduce){#spl *{animation:none!important}#spl .pi,#spl .or,#spl .bt,#spl .gl{display:none}#spl .lg{opacity:1;transform:none}#spl .nm .l,#spl small{opacity:1}#spl .dr{stroke-dashoffset:0}#spl .dt{transform:none}#spl .ul{transform:none}#spl .tl:after{display:none}}
+@keyframes splr{to{left:100%}}
 @media (prefers-reduced-motion:reduce){#spl *{animation:none!important}#spl small{opacity:1!important}#spl .fl b{opacity:.8!important}}
 @keyframes spn{to{transform:rotate(360deg)}}
 #ptr svg{display:block}
