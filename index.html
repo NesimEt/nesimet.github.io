@@ -6,7 +6,7 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","name":"NesimEt","description":"Phones, laptops and tablets in Addis Ababa, Ethiopia","url":"https://nesimet.com/","inLanguage":["am","en"]},{"@type":"Organization","name":"NesimEt","url":"https://nesimet.com/","logo":"https://nesimet.com/icon-512.png","email":"support@nesimet.com","areaServed":{"@type":"Country","name":"Ethiopia"}}]}</script>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0F2747">
+<meta name="theme-color" content="#0F2747"><script>try{window.__PF=fetch("https://firestore.googleapis.com/v1/projects/nesimet/databases/(default)/documents:runQuery?key=AIzaSyCj5dDrtcJqHTkxDQDCtuHBjvz5ss8jfAA",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({structuredQuery:{from:[{collectionId:"products"}],orderBy:[{field:{fieldPath:"ts"},direction:"DESCENDING"}],limit:12}})}).then(function(r){return r.ok?r.json():null}).catch(function(){return null})}catch(e){}</script>
 <meta name="description" content="NesimEt - ስልክ፣ ላፕቶፕ እና ታብሌት በታማኝነት እና በጥራት። አዲስ አበባ፣ ኢትዮጵያ። | Buy phones, laptops and tablets in Addis Ababa, Ethiopia.">
 <link rel="canonical" href="https://nesimet.com/">
 <meta property="og:type" content="website"><meta property="og:locale" content="am_ET"><meta property="og:locale:alternate" content="en_US">
@@ -1677,13 +1677,16 @@ await F.updateDoc(F.doc(db,"products",id),{im:[o.th]});n++}}catch(e){bad++}
 say((n+sk+bad)+"/"+tot+" · ✓ "+n+" · "+lt("ዘለለ|skipped")+" "+sk+" · ⚠ "+bad)}
 say("✔ "+lt("ተጠናቀቀ|Done")+" — ✓ "+n+" · "+lt("ዘለለ|skipped")+" "+sk+" · ⚠ "+bad)}catch(e){say("⚠ "+(e&&e.message||e))}finally{MIGB=0}}
 async function pdel(id){try{const sn=await F.getDocs(F.collection(db,"products",id,"imgs"));await Promise.all(sn.docs.map(x=>F.deleteDoc(x.ref)))}catch(e){}PFULL.delete(id)}
+/* ---- fast first page: the first products are fetched with a tiny REST call in <head> while the Firebase SDK is still downloading ---- */
+function fsv(v){if(!v)return null;if("stringValue"in v)return v.stringValue;if("integerValue"in v)return +v.integerValue;if("doubleValue"in v)return v.doubleValue;if("booleanValue"in v)return v.booleanValue;if("nullValue"in v)return null;if("timestampValue"in v)return v.timestampValue;if("arrayValue"in v)return(v.arrayValue.values||[]).map(fsv);if("mapValue"in v){const o={},f=v.mapValue.fields||{};for(const k in f)o[k]=fsv(f[k]);return o}return null}
+if(window.__PF)window.__PF.then(r=>{try{if(window.PSDK||!Array.isArray(r))return;const a=r.filter(x=>x&&x.document&&x.document.fields).map(x=>{const o=fsv({mapValue:{fields:x.document.fields}});return normP(o)}).filter(o=>o&&o.id!=null&&o.ts);if(a.length)pgSnap(a)}catch(e){}});
 let PGN=12,PFS=new Set(),PCUR=null,PALL=false,PBUSY=null,PAP=null,PIO=null;
 const sgP=x=>x.map(p=>JSON.stringify({...p,im:(p.im||[]).map(m=>typeof m==="string"?m.length+m.slice(-16):m)})).join("|");
 function pgSnap(a){const aid=new Set(a.map(p=>String(p.id))),full=a.length>=PGN,mt=a.length?Math.min(...a.map(p=>p.ts||0)):0;
 const keep=P.filter(p=>{const i=String(p.id);if(aid.has(i))return false;if(PFS.has(i))return full&&(p.ts||0)<mt;return true});
 const nP=a.concat(keep).sort((x,y)=>(y.ts||0)-(x.ts||0));PFS=aid;nP.forEach(p=>{if(!vp(p))PHID.set(String(p.id),p)});const nPv=nP.filter(vp);if(!full)PALL=true;else if(PCUR===null)PCUR=mt;
 if(PLD&&sgP(nPv)===sgP(P))return;P=nPv;PLD=1;idbPut("cache_p",P.slice(0,PGN));PREV.n_p=pmap("n_p",P);dr()}
-function pgMore(){if(!FBON||PALL||PCUR===null)return Promise.resolve(false);if(PBUSY)return PBUSY;
+function pgMore(){if(!FBON||PALL||PCUR===null||!F.query)return Promise.resolve(false);if(PBUSY)return PBUSY;
 PBUSY=(async()=>{try{const sn=await F.getDocs(F.query(F.collection(db,"products"),F.orderBy("ts","desc"),F.startAfter(PCUR),F.limit(PGN)));const a=sn.docs.map(d=>normP(d.data())),have=new Set(P.map(p=>String(p.id)));a.forEach(p=>{if(!have.has(String(p.id))){if(vp(p))P.push(p);else PHID.set(String(p.id),p)}});P.sort((x,y)=>(y.ts||0)-(x.ts||0));if(a.length)PCUR=Math.min(...a.map(p=>p.ts||0));if(a.length<PGN)PALL=true;PREV.n_p=pmap("n_p",P);return true}catch(e){return false}finally{PBUSY=null}})();return PBUSY}
 function pgAll(){if(!FBON||PALL)return Promise.resolve();return PAP||(PAP=(async()=>{try{while(!PALL&&await pgMore());}catch(e){}PAP=null;dr()})())}
 async function pgOne(id){if(!FBON||P.some(x=>String(x.id)===String(id)))return;try{const d=await F.getDoc(F.doc(db,"products",String(id)));if(d.exists()&&!P.some(x=>String(x.id)===String(id))){{const pd=normP(d.data());if(vp(pd))P.push(pd);else PHID.set(String(pd.id),pd)}P.sort((x,y)=>(y.ts||0)-(x.ts||0));PREV.n_p=pmap("n_p",P)}}catch(e){}}
@@ -1694,7 +1697,7 @@ function hhSet(){const h=document.querySelector("header");if(h)document.document
 function fixOn(){if(!FBON||!U||!U.name)return;const m=P.filter(p=>p.ow===U.uid&&p.on!==U.name);if(!m.length)return;m.forEach(p=>p.on=U.name);sv("n_p",P)}
 function listen(){unsub.forEach(f=>f());unsub=[];ntInit=false;if(!FBON)return;if(U&&!window._lg){window._lg=1;try{const k="n_lgt",l=+localStorage.getItem(k)||0;if(Date.now()-l>6*36e5){localStorage.setItem(k,Date.now());logAct("login","")}}catch(e){}}
 const qn=q=>{try{return q.path||q._query.path.canonicalString()}catch(e){return"?"}},on=(q,cb)=>unsub.push(F.onSnapshot(q,s=>cb(s.docs.map(d=>d.data())),feC(qn(q)))),cl=c=>F.collection(db,c),onF=(full,own,cb)=>{let fb=0;unsub.push(F.onSnapshot(full,s=>cb(s.docs.map(d=>d.data())),e=>{if(!fb&&e&&e.code==="permission-denied"){fb=1;on(own,cb)}else feC(qn(full))(e)}))};
-unsub.push(F.onSnapshot(F.query(cl("products"),F.orderBy("ts","desc"),F.limit(PGN)),sn=>{pgSnap(sn.docs.map(d=>normP(d.data())));fixOn()},feC("products")));
+unsub.push(F.onSnapshot(F.query(cl("products"),F.orderBy("ts","desc"),F.limit(PGN)),sn=>{window.PSDK=1;pgSnap(sn.docs.map(d=>normP(d.data())));fixOn()},feC("products")));
 on(cl("replies"),a=>{RP=a;PREV.n_rp=pmap("n_rp",a);dr()});unsub.push(F.onSnapshot(F.doc(db,"settings","app"),d=>{if(d.exists()){SET={wait:15,tg:"",...d.data()};eoSync()}if(ROLE==="owner"&&U&&SET.vua!==1&&!(SET.vu||[]).includes(U.uid)){SET.vu=[...(SET.vu||[]),U.uid];F.setDoc(F.doc(db,"settings","app"),{vu:SET.vu},{merge:true}).catch(()=>{})}dr()},fe));unsub.push(F.onSnapshot(F.doc(db,"settings","pay"),d=>{PM=d.exists()?d.data().methods||[]:[];dr()},fe));
 on(cl("comments"),a=>{RV=a.sort((x,y)=>(y.ts||0)-(x.ts||0));PREV.n_r=pmap("n_r",a);dr()});
 if(U){on(F.query(cl("dms"),F.where("u","array-contains",U.uid)),a=>{DMS=a;dr();dmRe()});unsub.push(F.onSnapshot(F.doc(db,"userblocks",U.uid),d=>{BLKU=new Set(d.exists()?d.data().ids||[]:[]);dr()},()=>{}))}
