@@ -1677,7 +1677,7 @@ await F.updateDoc(F.doc(db,"products",id),{im:[o.th]});n++}}catch(e){bad++}
 say((n+sk+bad)+"/"+tot+" · ✓ "+n+" · "+lt("ዘለለ|skipped")+" "+sk+" · ⚠ "+bad)}
 say("✔ "+lt("ተጠናቀቀ|Done")+" — ✓ "+n+" · "+lt("ዘለለ|skipped")+" "+sk+" · ⚠ "+bad)}catch(e){say("⚠ "+(e&&e.message||e))}finally{MIGB=0}}
 async function pdel(id){try{const sn=await F.getDocs(F.collection(db,"products",id,"imgs"));await Promise.all(sn.docs.map(x=>F.deleteDoc(x.ref)))}catch(e){}PFULL.delete(id)}
-let PGN=24,PFS=new Set(),PCUR=null,PALL=false,PBUSY=null,PAP=null,PIO=null;
+let PGN=12,PFS=new Set(),PCUR=null,PALL=false,PBUSY=null,PAP=null,PIO=null;
 const sgP=x=>x.map(p=>JSON.stringify({...p,im:(p.im||[]).map(m=>typeof m==="string"?m.length+m.slice(-16):m)})).join("|");
 function pgSnap(a){const aid=new Set(a.map(p=>String(p.id))),full=a.length>=PGN,mt=a.length?Math.min(...a.map(p=>p.ts||0)):0;
 const keep=P.filter(p=>{const i=String(p.id);if(aid.has(i))return false;if(PFS.has(i))return full&&(p.ts||0)<mt;return true});
