@@ -1,4 +1,11 @@
-<!DOCTYPE html><html lang="am" translate="no"><head><meta charset="utf-8"><style id="eb">html{background:#fff}</style>
+<!DOCTYPE html><html lang="am" translate="no"><head><script>(function(){var E=[];window.addEventListener("error",function(e){try{E.push(String(e.message||e.type)+(e.lineno?" @"+e.lineno:""))}catch(x){}});window.addEventListener("unhandledrejection",function(e){try{E.push("P: "+String(e.reason&&e.reason.message||e.reason))}catch(x){}});
+setTimeout(function(){if(typeof window.draw==="function")return;var k="n_rcv",n=0;try{n=+(sessionStorage.getItem(k)||0)}catch(x){}
+function rl(){try{location.reload()}catch(x){}}
+if(n<1){try{sessionStorage.setItem(k,n+1)}catch(x){}(async function(){try{if(navigator.serviceWorker){var rs=await navigator.serviceWorker.getRegistrations();for(var i=0;i<rs.length;i++)await rs[i].unregister()}if(window.caches){var ks=await caches.keys();for(var j=0;j<ks.length;j++)await caches.delete(ks[j])}}catch(x){}rl()})();return}
+var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:99999;background:#fff;color:#14213d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:16px system-ui,sans-serif";
+d.innerHTML='<b style="font-size:20px">NesimEt</b><div>መተግበሪያው አልተከፈተም። እባክዎ ኢንተርኔትዎን ያረጋግጡና እንደገና ይሞክሩ።<br>The app could not load. Check your connection and try again.</div><button id="rcvb" style="padding:12px 22px;border:0;border-radius:12px;background:#14213d;color:#fff;font:600 16px system-ui">እንደገና ሞክር / Retry</button><small style="opacity:.55;max-width:90%;word-break:break-all">'+E.slice(0,2).join(" | ").replace(/</g,"&lt;")+'</small>';
+document.body.appendChild(d);d.querySelector("#rcvb").onclick=function(){try{sessionStorage.removeItem(k)}catch(x){}rl()}},8000)})()</script>
+<meta charset="utf-8"><style id="eb">html{background:#fff}</style>
 <meta name="google" content="notranslate">
 <script async src="https://telegram.org/js/telegram-web-app.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
