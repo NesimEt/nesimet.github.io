@@ -1,7 +1,8 @@
 {
-  "name": "NesimEt",
+  "id": "/",
+  "name": "NesimEt - ስልክ፣ ላፕቶፕ እና ታብሌት",
   "short_name": "NesimEt",
-  "description": "NesimEt - አዲስ አበባ፣ ኢትዮጵያ",
+  "description": "ስልክ፣ ላፕቶፕ እና ታብሌት በአዲስ አበባ",
   "lang": "am",
   "start_url": "./",
   "scope": "./",
