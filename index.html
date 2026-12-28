@@ -5,7 +5,13 @@
 if(window.top!==window||!navigator.maxTouchPoints||/iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent))return;
 var sw=Math.min(screen.width,screen.height),phone=sw>0&&sw<=600;
 function need(){var w=innerWidth,h=innerHeight;return w>700&&h>w&&(phone?w>sw*1.4:h/w>1.7)}
-if(!need())return;
+var K="n_dm",mem=0;try{mem=localStorage.getItem(K)}catch(e){}
+if(!need()&&!mem){
+// the width can be reported late: check again while the app is starting
+var ck=function(){if(performance.now()<12000&&need()){try{localStorage.setItem(K,"1")}catch(e){return}location.reload()}};
+["DOMContentLoaded","load","resize"].forEach(function(e){addEventListener(e,ck)});setTimeout(ck,1200);return}
+try{localStorage.setItem(K,"1")}catch(e){}
+setTimeout(function(){if(innerHeight>innerWidth&&!need())try{localStorage.removeItem(K)}catch(e){}},4000);
 var d=document;d.title="NesimEt";d.documentElement.style.cssText="background:#fff;overflow:hidden;height:100%";
 var c=function(x,k){return'<circle cx="'+x+'" cy="50" r="24" fill="none" stroke="'+k+'" stroke-width="'+(k==="#000"?18:11)+'"'},w='<rect x="-80" y="-80" width="260" height="260" fill="#fff"/>',u=' maskUnits="userSpaceOnUse" x="-80" y="-80" width="260" height="260">';
 // <plaintext> turns the rest of this page into inert text, so only the frame runs the app
@@ -14,10 +20,10 @@ var f=d.createElement("iframe");
 f.title="NesimEt";f.allow="clipboard-write; clipboard-read; geolocation; camera; microphone; web-share; fullscreen; autoplay";
 f.style.cssText="position:fixed;left:0;top:0;border:0;transform-origin:0 0";
 function fit(){var iw=innerWidth,ih=innerHeight,t=phone?(ih>iw?sw:Math.min(iw,Math.max(screen.width,screen.height))):(ih>iw?400:iw),k=iw/t;f.style.width=t+"px";f.style.height=Math.ceil(ih/k)+"px";f.style.transform="scale("+k+")"}
-fit();addEventListener("resize",fit);
+fit();["resize","load"].forEach(function(e){addEventListener(e,fit)});setTimeout(fit,300);setTimeout(fit,1500);
 addEventListener("hashchange",function(){try{f.contentWindow.location.hash=location.hash}catch(e){}});
 f.src=location.href;
-addEventListener("DOMContentLoaded",function(){var x=d.getElementById("nrest");if(x)x.remove();d.body.appendChild(f)});
+addEventListener("DOMContentLoaded",function(){var x=d.getElementById("nrest");if(x)x.remove();d.body.appendChild(f);fit()});
 }catch(e){}})()</script><script>(function(){var E=[];window.addEventListener("error",function(e){try{E.push(String(e.message||e.type)+(e.lineno?" @"+e.lineno:""))}catch(x){}});window.addEventListener("unhandledrejection",function(e){try{E.push("P: "+String(e.reason&&e.reason.message||e.reason))}catch(x){}});
 setTimeout(function(){if(typeof window.draw==="function")return;var k="n_rcv",n=0;try{n=+(sessionStorage.getItem(k)||0)}catch(x){}
 function rl(){try{location.reload()}catch(x){}}
@@ -1917,11 +1923,17 @@ const FSB="https://firestore.googleapis.com/v1/projects/"+FIREBASE_CONFIG.projec
 var HQ=new Map(),PPT=new Map(),HQQ=[],HQN=0,HQT=0;
 const hqK=p=>p.id+"_"+String(p.th||"").length+String(p.th||"").slice(-12);
 function hqI(p){if(!FBON||!p.ic||p._fl)return`src="${img(p,0)}"`;const h=HQ.get(hqK(p));return h?`src="${h}"`:`src="${img(p,0)}" data-hq="${p.id}"`}
-async function imGet(id,i){const a=PPT.get(id)||[];if(a[i])return a[i];const r=await fetch(FSB+"/products/"+id+"/imgs/"+pad2(i));if(!r.ok)return"";const j=await r.json(),d=j.fields&&j.fields.d&&j.fields.d.stringValue||"";if(!isD(d))return"";const b=PPT.get(id)||[];b[i]=d;PPT.set(id,b);return d}
+const idbDel=async pre=>{try{const d=await idb();await new Promise(r=>{const x=d.transaction("m","readwrite");x.objectStore("m").delete(IDBKeyRange.bound(pre,pre+"\uffff"));x.oncomplete=r;x.onerror=r;x.onabort=r})}catch(e){}};
+// photos of the last 20 opened products stay on the phone; a tiny request (update times only) tells if one was changed
+const imKeep=id=>{try{let a=JSON.parse(localStorage.getItem("n_imx")||"[]");a=[id,...a.filter(x=>x!==id)];a.splice(20).forEach(x=>idbDel("im_"+x+"_"));localStorage.setItem("n_imx",JSON.stringify(a))}catch(e){}};
+async function imMeta(id){const c=new AbortController(),k=setTimeout(()=>c.abort(),6000);try{const r=await fetch(FSB+"/products/"+id+"/imgs?mask.fieldPaths=k&pageSize=100",{signal:c.signal});if(!r.ok)return null;const j=await r.json(),m={};(j.documents||[]).forEach(d=>{m[d.name.split("/").pop()]=d.updateTime});return m}catch(e){return null}finally{clearTimeout(k)}}
+async function imAll(id,n){imKeep(id);const out=Array(n).fill(""),mq=imMeta(id),C=await Promise.all(out.map((_,i)=>idbGet("im_"+id+"_"+pad2(i))));C.forEach((c,i)=>{if(c&&c.d)galPart(id,i,c.d)});const m=C.some(Boolean)?await mq:null;let nx=0;
+const w=async()=>{while(nx<n){const i=nx++,c=C[i];if(c&&c.d&&(!m||m[pad2(i)]===c.t)){out[i]=c.d;continue}try{const d=await imGet(id,i);if(!d)continue;out[i]=d;galPart(id,i,d);const t=(PPT.get(id)||{}).t;if(t&&t[i])idbPut("im_"+id+"_"+pad2(i),{t:t[i],d})}catch(e){}}};await Promise.all([w(),w()]);return out}
+async function imGet(id,i){const a=PPT.get(id)||[];if(a[i])return a[i];const r=await fetch(FSB+"/products/"+id+"/imgs/"+pad2(i));if(!r.ok)return"";const j=await r.json(),d=j.fields&&j.fields.d&&j.fields.d.stringValue||"";if(!isD(d))return"";const b=PPT.get(id)||[];b[i]=d;(b.t=b.t||{})[i]=j.updateTime;PPT.set(id,b);return d}
 async function hqOne(id){const p=P.find(x=>String(x.id)===id);if(!p||p._fl)return;const k=hqK(p);let u=HQ.get(k);if(!u){const c=await idbGet("hq_"+id);if(c&&c.k===k)u=c.d;else{const d=await imGet(id,0);if(!d)return;const g=await loadImg(d),z=Math.min(1,900/Math.max(g.width,g.height)),v=document.createElement("canvas");v.width=Math.round(g.width*z);v.height=Math.round(g.height*z);const x=v.getContext("2d");x.imageSmoothingQuality="high";x.drawImage(g,0,0,v.width,v.height);u=v.toDataURL("image/jpeg",.84);idbPut("hq_"+id,{k,d:u})}HQ.set(k,u)}await loadImg(u);document.querySelectorAll('img[data-hq="'+id+'"]').forEach(e=>{e.src=u;e.removeAttribute("data-hq")})}
 function hqRun(){while(HQN<3&&HQQ.length){const id=HQQ.shift();HQN++;hqOne(id).catch(()=>{}).finally(()=>{HQN--;hqRun()})}}
 if(FBON&&window.IntersectionObserver){const cn=navigator.connection||{},io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);const id=e.target.dataset.hq;if(id&&!HQQ.includes(id))HQQ.push(id);hqRun()}),{rootMargin:"120px"});if(!cn.saveData&&!/2g/.test(cn.effectiveType||""))new MutationObserver(()=>{if(HQT)return;HQT=setTimeout(()=>{HQT=0;document.querySelectorAll("img[data-hq]:not([data-ho])").forEach(e=>{e.dataset.ho=1;io.observe(e)})},90)}).observe(document.body,{childList:true,subtree:true})}
-function pLoad(p){if(!FBON||!p||!p.ic||p._fl)return Promise.resolve();const id=String(p.id);if(PLD2.has(id))return PLD2.get(id);const pr=(async()=>{try{const got=await Promise.all(Array.from({length:p.ic},(_,i)=>imGet(id,i).then(d=>{if(d)galPart(id,i,d);return d}).catch(()=>"")));let im=got.filter(isD);if(im.length<p.ic){if(!F.collection)await fbRdy();const sn=await F.getDocs(F.collection(db,"products",id,"imgs"));im=sn.docs.map(d=>d.data()).sort((x,y)=>x.k-y.k).map(x=>x.d).filter(isD)}if(im.length<p.ic&&p._leg&&p._leg.length>=im.length)im=p._leg;if(!im.length){if(Array.isArray(p.im)&&p.im.some(isD)){hid(p,"_fl",1);hid(p,"_is",[])}return}PPT.delete(id);PFULL.set(id,{im,is:im.map(sig)});p.im=im.slice();hid(p,"_fl",1);hid(p,"_is",im.map(sig))}catch(e){}finally{PLD2.delete(id)}})();PLD2.set(id,pr);return pr}
+function pLoad(p){if(!FBON||!p||!p.ic||p._fl)return Promise.resolve();const id=String(p.id);if(PLD2.has(id))return PLD2.get(id);const pr=(async()=>{try{const got=await imAll(id,p.ic);let im=got.filter(isD);if(im.length<p.ic){if(!F.collection)await fbRdy();const sn=await F.getDocs(F.collection(db,"products",id,"imgs"));im=sn.docs.map(d=>d.data()).sort((x,y)=>x.k-y.k).map(x=>x.d).filter(isD)}if(im.length<p.ic&&p._leg&&p._leg.length>=im.length)im=p._leg;if(!im.length){if(Array.isArray(p.im)&&p.im.some(isD)){hid(p,"_fl",1);hid(p,"_is",[])}return}PPT.delete(id);PFULL.set(id,{im,is:im.map(sig)});p.im=im.slice();hid(p,"_fl",1);hid(p,"_is",im.map(sig))}catch(e){}finally{PLD2.delete(id)}})();PLD2.set(id,pr);return pr}
 const galN=p=>p._fl||!p.ic?p.im.length:p.ic;
 function galH(p){const a=PPT.get(String(p.id))||[];return Array.from({length:galN(p)},(_,i)=>{const u=p._fl||!p.ic?img(p,i):a[i]||(i?"":HQ.get(hqK(p))||img(p,0));return u?`<img src="${u}" data-i="${i}" onclick="vwr(${p.id},${i})" alt="${esc(pNm(p))} ${i+1}">`:`<i class="gsk shm" data-i="${i}"></i>`}).join("")}
 function galPart(id,i,d){const g=new Image;g.onload=()=>document.querySelectorAll('.galw[data-pid="'+id+'"] .gal>[data-i="'+i+'"]').forEach(e=>{if(e.tagName==="IMG"){e.src=d;return}{const p=P.find(x=>String(x.id)===String(id));g.alt=p?pNm(p)+" "+(i+1):""}g.dataset.i=i;g.onclick=()=>vwr(+id,i);e.replaceWith(g)});g.src=d}
