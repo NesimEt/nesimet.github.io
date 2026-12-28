@@ -1500,7 +1500,7 @@ NO.slice().reverse().forEach(o=>{if(!OR.some(z=>z.id===o.id))OR.unshift(o)});PRE
 const irow=x=>{const p=P.find(y=>y.id==x.id);return`<div class="ci" style="margin:6px 0;padding:8px" ${p?`onclick="det(${p.id})"`:""}>${p?`<img src="${img(p,0)}" style="width:52px;height:52px" alt="${esc(pNm(p))}">`:""}<div class="cb2"><b>${esc(x.n)}</b><div class="mut">${(x.q||1)>1?"× "+x.q+" · ":""}${fm(x.pr)}</div></div></div>`};
 const oaddr=o=>o.rg!==undefined?[o.rg,o.ct,o.wr,o.kb].filter(Boolean).join(" · "):o.ad||"";
 var UNM=null;
-const onum=o=>"NE-"+String(o.id).slice(-6);
+const onum=o=>"ORD-"+String(o.id).slice(-6);
 let CF=null;function cfmX(){const d=$("cfl");if(d)d.remove()}
 function cfm(k,fn,b,keep){CF=fn;CFK=keep;cfmX();const d=document.createElement("div");d.id="cfl";d.innerHTML=`<div class="ov sh anS" style="z-index:90" onclick="if(event.target===this)cfmX()"><div><h2 style="margin-top:0">${t(k)}</h2><div class="two"><button class="btn o" onclick="cfmX()">${t("cancel")}</button><button class="btn" onclick="cfmX();if(!CFK)ovr();CF&&CF()">${t(b||"del")}</button></div></div></div>`;document.body.appendChild(d)}
 let CFK=0;
