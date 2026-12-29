@@ -15,3 +15,22 @@ self.addEventListener("fetch", e => {
     }).catch(() => caches.match(r).then(m => m || caches.match("./")))
   );
 });
+
+// phone notifications
+self.addEventListener("push", e => {
+  let d = {};
+  try { d = e.data.json(); } catch (x) {}
+  e.waitUntil(self.registration.showNotification(d.t || "NesimEt", {
+    body: d.b || "", tag: d.g || undefined, renotify: !!d.g, icon: "/icon-192.png", badge: "/badge-96.png", lang: "am", data: { u: d.u || "/" }
+  }));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const u = String((e.notification.data || {}).u || "/"), h = u.slice(1);
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(async a => {
+    const c = a.find(x => new URL(x.url).origin === location.origin && !/\.html/.test(x.url));
+    if (!c) return self.clients.openWindow(u);
+    if (h) c.postMessage({ n: h });
+    try { return await c.focus(); } catch (x) { return self.clients.openWindow(u); }
+  }));
+});
