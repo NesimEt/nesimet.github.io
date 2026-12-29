@@ -1134,7 +1134,8 @@ nav button{color:#000}nav button.on{color:#000!important}nav .nd{stroke:#fff!imp
 nav{background:var(--navglass)!important}
 @media(prefers-color-scheme:dark){:root:not([data-th=light]) :is(.kfc i,.emb span){color:#3DD6C8}:root:not([data-th=light]) .p .pr{color:#fff}}:root[data-th=dark] :is(.kfc i,.emb span){color:#3DD6C8}:root[data-th=dark] .p .pr{color:#fff}
 /* white home header */
-body:is([data-tab=me],[data-tab=revs])>header{display:none}[data-tab=revs] .rvb{padding-top:12px}
+/* iOS blurs the page top unless an opaque sticky element over 10px tall sits there: keep an empty strip in the page colour */
+body:is([data-tab=me],[data-tab=revs])>header{height:14px;box-sizing:border-box;background:var(--bg)!important;border:0!important;animation:none!important}body:is([data-tab=me],[data-tab=revs])>header>.w{display:none}[data-tab=revs] .rvb{width:100%;margin:0 0 10px;padding:12px 16px;border-radius:20px;box-shadow:0 6px 16px #0F27471f}
 :root{--hw:#fff;--hs:#EEF2F8;--hn:#0C3368;--hl:#E4E8F0}
 header{background:var(--hw);border-bottom:1px solid var(--hl);box-shadow:none}body:has(main>.sr) header{border-bottom-color:transparent}
 header .brand h1{font:800 21px/22px Inter,system-ui,-apple-system,"Noto Sans Ethiopic",sans-serif;letter-spacing:-.03em;color:var(--hn)}#bn .etm{color:#12877F}header .brand small{display:block;line-height:16px;margin-top:2px;color:#5F6A82}
