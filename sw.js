@@ -27,8 +27,10 @@ self.addEventListener("push", e => {
 self.addEventListener("notificationclick", e => {
   e.notification.close();
   const u = String((e.notification.data || {}).u || "/"), h = u.slice(1);
+  const note = h ? caches.open(C).then(c => c.put("/__tap", new Response(JSON.stringify({ h, t: Date.now() })))).catch(() => {}) : 0;
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(async a => {
     const c = a.find(x => new URL(x.url).origin === location.origin && !/\.html/.test(x.url));
+    await note;
     if (!c) return self.clients.openWindow(u);
     if (h) c.postMessage({ n: h });
     try { return await c.focus(); } catch (x) { return self.clients.openWindow(u); }
