@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="am" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>
 // NesimEt Android app 2.0+ starts on plain white, so the splash must not begin with the still logo
 (function(){try{var q=/[?&]app=([23])\b/.exec(location.search);if(q)localStorage.setItem("n_app2",q[1]==="3"?"3":"1");window.APP2=!!localStorage.getItem("n_app2")
-// app 2.2+ starts on black when the phone is dark, so the splash goes on in black
-var h=localStorage.getItem("n_th");window.NDK=localStorage.getItem("n_app2")==="3"&&(h?h==="dark":matchMedia("(prefers-color-scheme:dark)").matches);if(NDK)document.documentElement.classList.add("ndk")}catch(e){}})();
+// in dark mode the phone opens on black, so the splash goes on in black (only app 2.0/2.1, "1", always starts on white)
+var h=localStorage.getItem("n_th");window.NDK=localStorage.getItem("n_app2")!=="1"&&(h?h==="dark":matchMedia("(prefers-color-scheme:dark)").matches);if(NDK)document.documentElement.classList.add("ndk")}catch(e){}})();
 // Android phone with Chrome "Desktop site" turned on (it also applies to the NesimEt Android app): Chrome ignores the
 // viewport tag and lays the page out ~980px wide. Show the app inside a phone-width frame and scale it to fill the screen.
 (function(){try{
