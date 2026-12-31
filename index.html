@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="am" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><script>
+<!DOCTYPE html><html lang="am" translate="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><style>html.ndk{background:#000;color-scheme:dark}</style><script>
 // NesimEt Android app 2.0+ starts on plain white, so the splash must not begin with the still logo
 (function(){try{var q=/[?&]app=([23])\b/.exec(location.search);if(q)localStorage.setItem("n_app2",q[1]==="3"?"3":"1");window.APP2=!!localStorage.getItem("n_app2")
 // in dark mode the phone opens on black, so the splash goes on in black (only app 2.0/2.1, "1", always starts on white)
@@ -37,7 +37,7 @@ if(n<1){try{sessionStorage.setItem(k,n+1)}catch(x){}(async function(){try{if(nav
 var d=document.createElement("div");d.style.cssText="position:fixed;inset:0;z-index:99999;background:#fff;color:#14213d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;font:16px system-ui,sans-serif";
 d.innerHTML='<b style="font-size:20px">NesimEt</b><div>መተግበሪያው አልተከፈተም። እባክዎ ኢንተርኔትዎን ያረጋግጡና እንደገና ይሞክሩ።<br>The app could not load. Check your connection and try again.</div><button id="rcvb" style="padding:12px 22px;border:0;border-radius:12px;background:#14213d;color:#fff;font:600 16px system-ui">እንደገና ሞክር / Retry</button><small style="opacity:.55;max-width:90%;word-break:break-all">'+E.slice(0,2).join(" | ").replace(/</g,"&lt;")+'</small>';
 document.body.appendChild(d);d.querySelector("#rcvb").onclick=function(){try{sessionStorage.removeItem(k)}catch(x){}rl()}},8000)})()</script>
-<style id="eb">html{background:#fff}body{-webkit-user-select:none;user-select:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}</style>
+<style id="eb">html:not(.ndk){background:#fff}body{-webkit-user-select:none;user-select:none}input,textarea,[contenteditable]{-webkit-user-select:text;user-select:text}</style>
 <meta name="google" content="notranslate">
 <script>(function(){var g=0;try{g=/tgWebApp/.test(location.hash+location.search)||!!window.TelegramWebviewProxy||!!sessionStorage.getItem("__telegram__initParams")}catch(e){}if(g){var s=document.createElement("script");s.async=true;s.src="https://telegram.org/js/telegram-web-app.js";document.head.appendChild(s)}})()</script>
 <title>ነሲም | NesimEt - ስልክ፣ ላፕቶፕ እና ታብሌት | Phones, Laptops &amp; Tablets in Ethiopia</title>
