@@ -1824,7 +1824,7 @@ return qSeg()+`<div class="rpt"><h4>${lt("ባለፉት 30 ቀናት|Last 30 days
 <section><h4>${lt("አጠቃላይ|Totals")}</h4>${n1(lt("ትዕዛዞች|Orders"),OR.length,wk(c7(od)))}${n1(lt("ምርቶች|Products"),RCN?RCN.pr:P.length,wk(RCN?RCN.pw:c7(pd)))}${RCN||USR?n1(lt("ተጠቃሚዎች|Users"),RCN?RCN.us:USR.length,wk(RCN?RCN.uw:USR.filter(u=>+u.since>=w).length)):""}</section>
 <section><h4>${lt("ደንበኛ እስከ ሽያጭ|From contact to sale")}</h4>${evCard()||skRows(2)}</section></div>
 <h4>${lt("ሽያጭ እና ትርፍ በወር|Sales and profit by month")}${sl.length?`<button onclick="salesCsv()">Excel (CSV)</button>`:""}</h4>${salesH()}</div>`}
-function admO(){const cnt=k=>OR.filter(o=>o.s==k).length;
+function admO(){const cnt=k=>OR.filter(o=>o.s==k).length;if(ofl==4)setTimeout(()=>{const f=document.querySelector("#oqi+.qf");if(f)f.scrollLeft=f.scrollWidth},0);
 return`<input id="oqi" class="qsr" type="search" placeholder="${lt("በቁጥር፣ በስም ወይም በስልክ ፈልግ|Search number, name or phone")}" value="${esc(oq)}" oninput="oq=this.value;$('ol').innerHTML=admOl()"><div class="qf">${(cnt(4)||ofl==4?[0,1,2,3,4]:[0,1,2,3]).map(k=>`<button class="${ofl==k?"on":""}" onclick="ofl=${k};draw()">${t("st"+k)}<b>${cnt(k)}</b></button>`).join("")}</div><div id="ol">${admOl()}</div>`}
 let PRESET=null,CC={},CCT=0;
 let ftf=0;
