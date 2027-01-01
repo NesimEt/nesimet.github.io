@@ -2758,7 +2758,8 @@ const epPc=()=>PICN!==undefined?PICN:U.pic||"";
 function epPh(){if(!epPc()){$("pfi").click();return}vwu([epPc()],0);const v=document.querySelector(".vw"),b=document.createElement("button");b.className="vdl";b.setAttribute("aria-label",lt("ፎቶውን ሰርዝ|Delete photo"));b.innerHTML=ico('<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13M10.5 11v5M13.5 11v5"/>',24);b.onclick=()=>cfm(lt("ፎቶውን ይሰርዙ?|Delete this photo?"),epNp,"del",1,1);v.appendChild(b)}
 /* a photo is saved (or deleted) by itself, at once: no Save needed. If it fails, the old one comes back */
 let PSQ=0;
-function epAv(){const a=$("pav"),p=epPc();if(a)a.innerHTML=p?`<img src="${p}" alt="">`:INI(epV().n||U.name);epD()}
+/* the settings page waiting underneath shows the same photo */
+function epAv(){const a=$("pav"),p=epPc(),h=n=>p?`<img src="${p}" alt="">`:INI(n||U.name);if(a)a.innerHTML=h(epV().n);[document,...OVS.map(x=>x.n)].forEach(n=>n&&n.querySelectorAll(".spc .av").forEach(e=>{e.innerHTML=h()}));epD()}
 async function epPw(d){const q=++PSQ,u=U.uid,bz=x=>{const a=$("pav");if(a)a.parentNode.classList.toggle("bz",x)};PICN=d;epAv();bz(true);let er=null;try{if(FBON){if(!navigator.onLine)throw 0;await pTm(Promise.all([F.setDoc(F.doc(db,"users",u),{pic:d},{merge:true}),...(U.un?[F.setDoc(F.doc(db,"usernames",U.un),{pic:d},{merge:true})]:[])]),3e4)}}catch(e){er=e||1}
 if(q!==PSQ)return;PICN=undefined;if(!U||U.uid!==u)return;if(!er){U.pic=d;if(U.un==="nesimet"&&d)ofSet(d);pcS();draw()}epAv();bz(false);toast(er?(er.code?aerr(er):NETM()):d?lt("ፎቶው ተቀይሯል|Photo changed"):lt("ፎቶው ተሰርዟል|Photo deleted"))}
 function epNp(){const v=document.querySelector(".vw");if(v)v.remove();epPw("")}
