@@ -1271,7 +1271,9 @@ main>.sr .ic.ff,main>.sr .ic.ff.on{background:var(--hn);border-color:var(--hn);c
 #bed .w{padding:0 16px 24px;display:grid;gap:12px;align-content:start;max-width:640px;margin:0 auto}#bed .bedc{display:flex;flex-direction:column;padding-bottom:0}#bed .w{flex:1 0 auto;width:100%;box-sizing:border-box}
 #bed .top{flex:none}#bed .bpvw{position:sticky;top:calc(56px + env(safe-area-inset-top,0px));z-index:6;margin:0 -16px;padding:4px 16px 8px;background:var(--bg);box-shadow:0 2px 0 var(--bg)}#bed .bpvw.st0{position:static}
 #bed .bpvw .ban{touch-action:none;margin:0;border-radius:16px}
-.ban:not(.sk){box-shadow:0 0 0 2px var(--ac,#2F63C2)}#bed .bhn{margin-top:-10px}#bed .bhn small{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 10px;font-size:12.5px;color:var(--mut)}
+.ban:not(.sk){box-shadow:0 0 0 2px var(--ac,#2F63C2)}
+/* like an app: holding or dragging never marks the page blue; typing places and facts worth copying still can */
+body{-webkit-user-select:none;user-select:none}img{-webkit-touch-callout:none}input,textarea,[contenteditable],#ov .row b{-webkit-user-select:text;user-select:text}#bed .bhn{margin-top:-10px}#bed .bhn small{display:flex;align-items:center;justify-content:center;gap:6px;margin:4px 0 10px;font-size:12.5px;color:var(--mut)}
 #bed .f input,#bed .f textarea{scroll-margin-top:230px}#bed .seg{margin:0}#bed .bcd{display:grid;gap:14px;padding:14px;border-radius:18px;background:var(--dc);border:1px solid var(--line);margin:0}#bed .bcd.f{gap:12px}#bed .btp{margin:0 2px}
 .bup{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:112px;border-radius:18px;border:1.5px dashed rgba(122,131,154,.55);background:var(--dc);color:var(--ink);font-size:15px;cursor:pointer;text-align:center;padding:10px}#bed .bup.sm{display:flex;flex-direction:row;color:var(--ink);font-size:14.5px;min-height:50px;border-style:solid;border-width:1px;border-color:var(--line);border-radius:14px}.bup b{font-weight:650;min-width:0;overflow-wrap:anywhere}
 #bed .bup input{position:absolute;width:1px;height:1px;opacity:0;padding:0;border:0;pointer-events:none}#bed .bup{position:relative}
