@@ -21,6 +21,8 @@ self.addEventListener("fetch", e => {
     }));
     return;
   }
+  // Android app: a small request that is answered late on purpose (see "hld" in index.html)
+  if (u.pathname === "/__hold") { e.respondWith(new Promise(ok => setTimeout(() => ok(new Response("", { status: 204 })), 4000))); return; }
   const net = fetch(r, { cache: "no-cache" }).then(res => { const k = keep(C, r, res); if (k) e.waitUntil(k); return res; });
   const old = () => caches.match(r).then(m => m || (r.mode === "navigate" ? caches.match("./") : undefined));
   if (r.mode === "navigate" && u.pathname === "/") {
